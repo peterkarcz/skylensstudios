@@ -288,6 +288,14 @@ button, input, textarea, select { font: inherit; }
 .icon-card p { margin: 0; color: #9ba6ba; font-size: 15.2px; line-height: 1.6; }
 .industry-grid { grid-template-columns: repeat(3, 1fr); }
 .industry-grid .icon-card { scroll-margin-top: 100px; }
+.industry-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto 16px;
+  border-radius: 6px;
+  object-fit: cover;
+}
 .industry-grid .card-link { display: inline-block; margin-top: 14px; }
 .industry-disclaimer {
   max-width: 760px;
