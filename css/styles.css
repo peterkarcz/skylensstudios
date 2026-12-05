@@ -296,7 +296,7 @@ button, input, textarea, select { font: inherit; }
 .avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,144,205,.16); color: #0090CD; font-weight: 800; }
 .quote strong { display: block; font-size: 16px; }
 .quote small { color: #657085; font-size: 12px; }
-.stars { color: #0090CD; font-size: 12px; margin: 12px 0 7px; }
+.stars { color: #ff9700; font-size: 12px; margin: 12px 0 7px; }
 .quote p { color: #667087; font-size: 15.2px; line-height: 1.7; }
 .google-reviews-link {
   margin: 28px 0 0;
