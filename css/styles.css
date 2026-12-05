@@ -278,7 +278,7 @@ button, input, textarea, select { font: inherit; }
   padding: 22px 18px;
   border: 1px solid rgba(255,255,255,.08);
   border-radius: 8px;
-  background: rgba(255,255,255,.025);
+  background: #111;
   text-align: center;
   transition: .25s;
 }
