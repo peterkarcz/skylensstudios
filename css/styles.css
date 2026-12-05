@@ -223,6 +223,7 @@ button, input, textarea, select { font: inherit; }
   font-size: 17.6px;
   font-weight: 700;
   transition: transform .25s, box-shadow .25s, background .25s;
+  margin: 0.5rem;
 }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,144,205,.24); background: #0090CD; }
 .btn-outline { background: transparent; border-color: var(--gold); color: var(--gold); }
