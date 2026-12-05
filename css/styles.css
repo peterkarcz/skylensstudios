@@ -68,7 +68,7 @@ button, input, textarea, select { font: inherit; }
 .section { padding: 80px 0; }
 .section-tight { padding: 64px 0; }
 .bg-light { background: #f7f8fa; color: #18243a; }
-.bg-light .eyebrow { color: #0073a3; }
+.bg-light .eyebrow { color: #0090CD; }
 .bg-mid { background: var(--navy-2); }
 .eyebrow {
   margin: 0 0 8px;
@@ -131,7 +131,7 @@ button, input, textarea, select { font: inherit; }
   white-space: nowrap;
   transition: color .25s;
 }
-.desktop-nav a:hover, .desktop-nav a.active { color: #0073a3; }
+.desktop-nav a:hover, .desktop-nav a.active { color: #0090CD; }
 .desktop-nav a::after {
   content: "";
   position: absolute;
@@ -144,6 +144,50 @@ button, input, textarea, select { font: inherit; }
   transition: transform .25s;
 }
 .desktop-nav a:hover::after { transform: scaleX(1); }
+.nav-dropdown {
+  position: relative;
+  color: #111;
+}
+.nav-dropdown summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #111;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+.nav-dropdown summary::-webkit-details-marker { display: none; }
+.nav-dropdown summary span { color: #0090CD; transition: transform .2s; }
+.nav-dropdown summary:hover,
+.nav-dropdown summary.active { color: #0090CD; }
+.nav-dropdown[open] summary span { transform: rotate(180deg); }
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 24px);
+  left: -18px;
+  display: grid;
+  width: 260px;
+  padding: 8px;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 16px 36px rgba(0,0,0,.14);
+}
+.nav-dropdown-menu a {
+  padding: 10px 12px;
+  border-radius: 4px;
+  color: #263247;
+  font-size: 14px;
+  white-space: normal;
+}
+.nav-dropdown-menu a:hover,
+.nav-dropdown-menu a.active {
+  background: #f0f7fa;
+  color: #0090CD;
+}
+.nav-dropdown-menu a::after { display: none; }
 .menu-toggle { display: none; border: 0; background: none; color: #111; width: 44px; height: 44px; cursor: pointer; }
 .menu-toggle span { display: block; width: 24px; height: 2px; margin: 5px auto; background: currentColor; transition: .25s; }
 
@@ -227,6 +271,17 @@ button, input, textarea, select { font: inherit; }
 .icon { width: 42px; height: 42px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 50%; background: rgba(0,144,205,.12); color: var(--gold); }
 .icon-card h3 { margin: 0 0 8px; font-size: 20px; }
 .icon-card p { margin: 0; color: #9ba6ba; font-size: 15.2px; line-height: 1.6; }
+.industry-grid { grid-template-columns: repeat(3, 1fr); }
+.industry-grid .icon-card { scroll-margin-top: 100px; }
+.industry-grid .card-link { display: inline-block; margin-top: 14px; }
+.industry-disclaimer {
+  max-width: 760px;
+  margin: 32px auto 0;
+  color: #aab4c5;
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: center;
+}
 
 .coverage { text-align: center; }
 .city-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
@@ -240,7 +295,7 @@ button, input, textarea, select { font: inherit; }
 .avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,144,205,.16); color: #0090CD; font-weight: 800; }
 .quote strong { display: block; font-size: 16px; }
 .quote small { color: #657085; font-size: 12px; }
-.stars { color: #0073a3; font-size: 12px; margin: 12px 0 7px; }
+.stars { color: #0090CD; font-size: 12px; margin: 12px 0 7px; }
 .quote p { color: #667087; font-size: 15.2px; line-height: 1.7; }
 .google-reviews-link {
   margin: 28px 0 0;
@@ -377,14 +432,25 @@ button, input, textarea, select { font: inherit; }
     width: 100%;
     height: auto;
     max-height: 0;
-    overflow: hidden;
+    overflow: auto;
     display: block;
     background: #fff;
     transition: max-height .35s;
   }
-  .desktop-nav.open { max-height: 520px; border-bottom: 1px solid rgba(0,0,0,.10); }
+  .desktop-nav.open { max-height: calc(100vh - 68px); border-bottom: 1px solid rgba(0,0,0,.10); }
   .desktop-nav a { display: block; padding: 12px 24px; color: #111; border-top: 1px solid rgba(0,0,0,.06); }
   .desktop-nav a::after { display: none; }
+  .nav-dropdown { border-top: 1px solid rgba(0,0,0,.06); }
+  .nav-dropdown summary { min-height: 46px; padding: 12px 24px; }
+  .nav-dropdown-menu {
+    position: static;
+    width: auto;
+    padding: 0 12px 8px 24px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .nav-dropdown-menu a { padding: 10px 12px; border-top: 0; }
   .hero { min-height: 70vh; padding: 96px 24px 64px; }
   .hero-content { margin-top: 30px; padding: 0 8px; }
   .hero h1 { font-size: 36px; }

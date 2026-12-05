@@ -1,39 +1,38 @@
 document.addEventListener("DOMContentLoaded", () => {
   const navLinks = document.querySelectorAll(".desktop-nav a");
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
-  let activeMatchFound = false;
+  const servicePages = {
+    "drone-roof-inspection.html": "drone-inspections.html",
+    "flat-roof-infrared-moisture-survey.html": "infrared-thermography.html",
+    "solar-pv-inspections.html": "drone-inspections.html",
+    "facade-inspections.html": "drone-inspections.html",
+    "drone-stockpile-measurements.html": "drone-mapping.html",
+    "drone-data-processing.html": "drone-mapping.html",
+    "photogrammetry-services.html": "drone-mapping.html",
+    "construction-drone-services.html": "drone-mapping.html",
+    "3d-scanning-services.html": "lidar-services.html"
+  };
+  const activePage = servicePages[currentPage] || currentPage;
+  const serviceMenu = document.querySelector(".nav-dropdown");
+  const isServicePage = activePage === "services.html" ||
+    ["training.html", "aerial-photo-video.html", "drone-mapping.html", "lidar-services.html", "infrared-thermography.html", "drone-inspections.html"].includes(activePage);
 
   navLinks.forEach((link) => {
     const href = link.getAttribute("href") || "";
     const linkPage = href.split("#")[0].split("?")[0];
-    const isActive = linkPage === currentPage;
+    const isActive = linkPage === activePage;
 
     link.classList.toggle("active", isActive);
-    link.toggleAttribute("aria-current", isActive);
     if (isActive) {
       link.setAttribute("aria-current", "page");
-      activeMatchFound = true;
+    } else {
+      link.removeAttribute("aria-current");
     }
   });
 
-  if (!activeMatchFound) {
-    navLinks.forEach((link) => {
-      if (["drone-inspections.html", "drone-roof-inspection.html", "flat-roof-infrared-moisture-survey.html", "solar-pv-inspections.html", "facade-inspections.html", "infrared-thermography.html"].includes(currentPage) &&
-          link.getAttribute("href") === "drone-inspections.html") {
-        link.classList.add("active");
-        link.setAttribute("aria-current", "page");
-      }
-      if (["drone-mapping.html", "drone-stockpile-measurements.html", "drone-data-processing.html", "lidar-services.html", "photogrammetry-services.html"].includes(currentPage) &&
-          link.getAttribute("href") === "drone-mapping.html") {
-        link.classList.add("active");
-        link.setAttribute("aria-current", "page");
-      }
-      if (["3d-scanning-services.html"].includes(currentPage) &&
-          link.getAttribute("href") === "3d-scanning-services.html") {
-        link.classList.add("active");
-        link.setAttribute("aria-current", "page");
-      }
-    });
+  if (serviceMenu) {
+    serviceMenu.classList.toggle("active", isServicePage);
+    serviceMenu.querySelector("summary")?.classList.toggle("active", isServicePage);
   }
 
   const header = document.querySelector(".site-header");
