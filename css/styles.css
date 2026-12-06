@@ -232,7 +232,7 @@ button, input, textarea, select { font: inherit; }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 42px; }
 .split-copy h2 { margin: 8px 0 20px; font-size: clamp(28px, 3.5vw, 36px); line-height: 1.2; font-weight: 800; }
-.split-copy p { color: #1d1d1d; font-size: 16.8px; line-height: 1.7; }
+.split-copy p { color: #99a5b7; font-size: 16.8px; line-height: 1.7; }
 .split-media img { aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; }
 .stats { display: flex; gap: 28px; margin-top: 24px; }
 .stat strong { display: block; color: var(--gold); font-size: 20px; }
