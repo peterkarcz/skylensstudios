@@ -245,7 +245,7 @@ button, input, textarea, select { font: inherit; }
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.09);
   border-radius: 10px;
-  background: rgb(7 7 7);
+  background: #131313;
   transition: transform .28s, border-color .28s, box-shadow .28s;
 }
 .card:hover { transform: translateY(-6px); border-color: rgba(0,144,205,.5); box-shadow: 0 16px 35px rgba(4,10,20,.22); }
